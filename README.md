@@ -2,6 +2,13 @@
 
 一个可直接运行的 3D 机甲对战游戏，支持人机对战、本地双人、桌面键盘和手机触控。使用 Three.js + TypeScript + Vite，模型由 Blender 制作，不依赖后端、在线素材或大模型服务。
 
+## 项目链接
+
+- 公开试玩：https://neon-colossus-akuz97puug4.qoder.zone
+- GitHub 源码：https://github.com/Zhuanz1376/neon-colossus
+- Gitee 源码：https://gitee.com/long_neymar/neon-colossus-game
+- Blender 源文件：`blender/` 目录，包含 3 台机甲、3 把武器和 3 个场景的 `.blend` 工程
+
 ## 运行
 
 开发需要 Node.js 20+；游玩需要支持 WebGL 2 的现代浏览器。桌面推荐键盘，手机需横屏游玩，推荐人机模式并使用触控操作。
