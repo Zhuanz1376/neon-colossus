@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070d14" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="description" content="NEON COLOSSUS — 可自由配置的 3D 机甲对战游戏" />
+    <title>NEON COLOSSUS · 机甲竞技场</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="机甲 3D 对战场景"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>NEON <b>COLOSSUS</b></span>
+          <small>COMBAT SYSTEM / 02</small>
+        </div>
+        <div class="top-actions">
+          <button id="sound-button" class="icon-button" type="button" aria-label="关闭音效" title="音效 M">
+            <i data-lucide="volume-2"></i>
+          </button>
+          <button id="help-button" class="icon-button" type="button" aria-label="查看操作说明" title="操作说明">
+            <i data-lucide="keyboard"></i>
+          </button>
+          <button id="fullscreen-button" class="icon-button" type="button" aria-label="进入全屏" title="全屏 F">
+            <i data-lucide="maximize"></i>
+          </button>
+          <button id="pause-button" class="icon-button" type="button" aria-label="暂停游戏" title="暂停 P / Esc" disabled>
+            <i data-lucide="pause"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="hud" id="hud">
+        <section class="fighter-hud fighter-hud--p1" aria-label="玩家一状态">
+          <div class="fighter-heading">
+            <div>
+              <span class="pilot-label" id="p1-label">P1 / AZURE</span>
+              <h2 id="p1-name">苍蓝先锋</h2>
+              <span class="fighter-loadout" id="p1-weapon">脉冲拳套</span>
+            </div>
+            <span class="core-state" id="p1-state">CORE ONLINE</span>
+          </div>
+          <div class="health-track"><div id="p1-health" class="health-fill"></div></div>
+          <div class="meter-row">
+            <span>装甲</span><strong id="p1-health-text">100</strong>
+            <span class="energy-label">能量</span>
+            <div class="energy-track"><div id="p1-energy" class="energy-fill"></div></div>
+          </div>
+          <div class="round-pips" id="p1-wins" aria-label="玩家一胜场"></div>
+        </section>
+
+        <section class="round-clock" aria-label="回合时间">
+          <span id="round-label">ROUND 01</span>
+          <strong id="timer">90</strong>
+          <div class="clock-line"></div>
+          <small>FIRST TO 2</small>
+        </section>
+
+        <section class="fighter-hud fighter-hud--p2" aria-label="玩家二状态">
+          <div class="fighter-heading">
+            <span class="core-state" id="p2-state">CORE ONLINE</span>
+            <div>
+              <span class="pilot-label" id="p2-label">AI / EMBER</span>
+              <h2 id="p2-name">赤焰游侠</h2>
+              <span class="fighter-loadout" id="p2-weapon">脉冲拳套</span>
+            </div>
+          </div>
+          <div class="health-track"><div id="p2-health" class="health-fill"></div></div>
+          <div class="meter-row">
+            <span>装甲</span><strong id="p2-health-text">95</strong>
+            <span class="energy-label">能量</span>
+            <div class="energy-track"><div id="p2-energy" class="energy-fill"></div></div>
+          </div>
+          <div class="round-pips" id="p2-wins" aria-label="玩家二胜场"></div>
+        </section>
+
+        <div class="arena-tag" id="arena-tag"><span></span> SECTOR 07 · UFO 悬浮环 <span></span></div>
+        <div id="announcement" class="announcement" aria-live="polite"></div>
+        <div id="damage-flash" class="damage-flash" aria-hidden="true"></div>
+
+        <section class="controls-strip" aria-label="键盘操作">
+          <div class="control-group control-group--p1">
+            <span class="control-title">P1</span>
+            <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span></div>
+            <div><kbd>J</kbd><span>轻击</span><kbd>K</kbd><span>重击</span></div>
+            <div><kbd>L</kbd><span>防御</span><kbd>U</kbd><span>闪避</span></div>
+          </div>
+          <div class="system-hint"><kbd>P</kbd><span>暂停</span><kbd>R</kbd><span>重开</span></div>
+          <div class="control-group control-group--p2" id="p2-controls">
+            <span class="control-title" id="p2-control-title">AI</span>
+            <div id="p2-control-keys" hidden>
+              <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>移动</span>
+              <kbd>1</kbd><span>轻击</span><kbd>2</kbd><span>重击</span><kbd>3</kbd><span>防御</span><kbd>4</kbd><span>闪避</span>
+            </div>
+            <span id="p2-control-hint">智能驾驶员已接管</span>
+          </div>
+        </section>
+      </main>
+
+      <div id="touch-controls" class="touch-controls" aria-label="触控操作">
+        <div id="touch-stick" class="touch-stick" role="application" aria-label="移动摇杆">
+          <span class="touch-stick-axis touch-stick-axis--x"></span>
+          <span class="touch-stick-axis touch-stick-axis--y"></span>
+          <span id="touch-stick-knob" class="touch-stick-knob"></span>
+        </div>
+        <div class="touch-actions">
+          <button class="touch-action touch-action--guard" type="button" data-touch-action="guard" aria-label="按住防御">防御</button>
+          <button class="touch-action touch-action--dodge" type="button" data-touch-action="dodge" aria-label="闪避">闪避</button>
+          <button class="touch-action touch-action--heavy" type="button" data-touch-action="heavy" aria-label="重击">重击</button>
+          <button class="touch-action touch-action--light" type="button" data-touch-action="light" aria-label="轻击">轻击</button>
+        </div>
+      </div>
+
+      <section id="start-screen" class="screen-layer screen-layer--visible" aria-hidden="false">
+        <div class="setup-shell">
+          <header class="setup-header">
+            <div>
+              <div class="eyebrow"><span></span> NEON COLOSSUS / COMBAT CONFIGURATION</div>
+              <h1>机甲<span>作战终端</span></h1>
+              <p>配置驾驶员、机体与战场。你的每次选择都会实时同步到 3D 展示。</p>
+            </div>
+            <div class="system-status"><span class="status-dot"></span><div><b>ALL SYSTEMS ONLINE</b><small>BUILD 02.27 / LOCAL COMBAT READY</small></div></div>
+          </header>
+
+          <div class="command-layout">
+            <aside class="setup-rail">
+              <section class="rail-section">
+                <div class="rail-heading"><span>01</span><h2>对战模式</h2></div>
+                <div class="mode-switch" role="group" aria-label="对战模式">
+                  <button class="mode-button selected" type="button" data-mode="ai" aria-pressed="true">
+                    <i data-lucide="bot"></i><span><b>人机对战</b><small>挑战智能驾驶员</small></span><em>AI</em>
+                  </button>
+                  <button class="mode-button" type="button" data-mode="local" aria-pressed="false">
+                    <i data-lucide="users"></i><span><b>双人游戏</b><small>同屏键盘对决</small></span><em>2P</em>
+                  </button>
+                </div>
+              </section>
+
+              <section class="rail-section difficulty-section" id="ai-difficulty-section">
+                <div class="rail-heading"><span>02</span><h2>AI 难度</h2></div>
+                <div class="difficulty-options" id="difficulty-options" role="group" aria-label="AI 难度"></div>
+              </section>
+
+              <section class="rail-section briefing-section">
+                <div class="rail-heading"><span>03</span><h2>交战协议</h2></div>
+                <div class="briefing-grid">
+                  <div><strong>02</strong><span>回合获胜</span></div>
+                  <div><strong>90<span>s</span></strong><span>回合时限</span></div>
+                  <div><strong>03</strong><span>可选机体</span></div>
+                  <div><strong>09</strong><span>Blender 资产</span></div>
+                </div>
+                <p><span></span> 所有配置将在开局前锁定</p>
+              </section>
+            </aside>
+
+            <section class="showcase-panel" aria-label="角色立体预览">
+              <div class="showcase-topline">
+                <span class="live-label"><i></i> LIVE 3D PREVIEW</span>
+                <div class="player-tabs" role="group" aria-label="预览与配置驾驶员">
+                  <button class="player-tab selected" type="button" data-player-tab="0" aria-pressed="true">P1</button>
+                  <button class="player-tab" type="button" data-player-tab="1" aria-pressed="false">P2</button>
+                </div>
+              </div>
+              <div class="showcase-stage">
+                <div class="showcase-grid" aria-hidden="true"></div>
+                <span class="showcase-watermark" id="showcase-watermark" aria-hidden="true">AZURE</span>
+                <canvas id="character-showcase" aria-label="所选机甲的实时三维模型"></canvas>
+                <div class="showcase-crosshair" aria-hidden="true"><span></span><span></span></div>
+                <div class="showcase-identity">
+                  <span id="showcase-callsign">AZURE / UNIT 01</span>
+                  <h2 id="showcase-name">苍蓝先锋</h2>
+                  <p id="showcase-trait">均衡装甲</p>
+                </div>
+                <div class="showcase-weapon"><small>LOADOUT</small><span id="showcase-weapon">脉冲拳套</span></div>
+              </div>
+              <div class="showcase-stats">
+                <div><span>装甲</span><div><i id="showcase-health-bar"></i></div><b id="showcase-health">100</b></div>
+                <div><span>速度</span><div><i id="showcase-speed-bar"></i></div><b id="showcase-speed">6.4</b></div>
+              </div>
+              <div class="showcase-footer"><span>REAL-TIME RENDER</span><span>PBR / GLTF 2.0</span></div>
+            </section>
+
+            <section class="loadout-panel" id="loadout-panel">
+              <div class="loadout-heading">
+                <span id="active-player-number">01</span>
+                <div><h2 id="active-player-title">玩家一</h2><p id="active-player-role">WASD 移动 · J/K 攻击</p></div>
+                <i data-lucide="crosshair"></i>
+              </div>
+              <div class="loadout-editor" id="p1-loadout-editor">
+                <h3><span>A</span>选择机甲</h3>
+                <div class="option-grid character-options" id="p1-character-options"></div>
+                <h3><span>B</span>选择武器</h3>
+                <div class="option-grid weapon-options" id="p1-weapon-options"></div>
+              </div>
+              <div class="loadout-editor" id="p2-loadout-editor" hidden>
+                <div class="opponent-label"><h2 id="p2-setup-title">AI 对手</h2><p id="p2-setup-role">智能驾驶员 / 自动应战</p></div>
+                <h3><span>A</span>选择机甲</h3>
+                <div class="option-grid character-options" id="p2-character-options"></div>
+                <h3><span>B</span>选择武器</h3>
+                <div class="option-grid weapon-options" id="p2-weapon-options"></div>
+              </div>
+              <div class="loadout-note"><i data-lucide="mouse-pointer-2"></i><span>点击卡片立即装配并预览</span></div>
+            </section>
+          </div>
+
+          <section class="scene-section">
+            <div class="section-heading"><div><span class="section-index">04</span><h2>选择战场</h2></div><span>场景会同步改变擂台、灯光与背景</span></div>
+            <div class="option-grid scene-options" id="scene-options"></div>
+          </section>
+
+          <footer class="setup-footer">
+            <div class="ready-check"><span class="eyebrow">READY CHECK</span><p id="setup-summary">人机对战</p><small><i></i> 配置已同步</small></div>
+            <p class="mobile-play-note"><i data-lucide="smartphone"></i><span>手机请横屏游玩：左侧摇杆移动，右侧按钮进行攻击、防御与闪避；本地双人建议使用电脑键盘。</span></p>
+            <button id="start-button" class="primary-button" type="button" data-ui-sound="confirm">
+              <span>启动人机对战</span><i data-lucide="arrow-right"></i>
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen-layer modal-layer" aria-hidden="true">
+        <div class="modal-panel">
+          <span class="eyebrow">SYSTEM HOLD</span>
+          <h2>对战已暂停</h2>
+          <p>调整呼吸，下一击会更精准。</p>
+          <button id="resume-button" class="primary-button" type="button"><span>继续对战</span><i data-lucide="play"></i></button>
+          <button id="pause-restart-button" class="secondary-button" type="button"><i data-lucide="rotate-ccw"></i>重新开始</button>
+          <button id="pause-menu-button" class="secondary-button" type="button" data-ui-sound="back"><i data-lucide="sliders-horizontal"></i>返回战斗配置</button>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen-layer modal-layer" aria-hidden="true">
+        <div class="modal-panel result-panel">
+          <span class="eyebrow">MATCH COMPLETE</span>
+          <h2 id="result-title">苍蓝先锋获胜</h2>
+          <p id="result-subtitle">装甲压制，驾驶系统认证完成。</p>
+          <div class="result-stats">
+            <div><span id="p1-damage-label">P1 伤害</span><strong id="p1-damage">0</strong></div>
+            <div><span id="p2-damage-label">AI 伤害</span><strong id="p2-damage">0</strong></div>
+            <div><span>回合比分</span><strong id="result-score">2 : 0</strong></div>
+          </div>
+          <button id="rematch-button" class="primary-button" type="button"><span>再次出击</span><i data-lucide="rotate-ccw"></i></button>
+          <button id="result-setup-button" class="secondary-button" type="button" data-ui-sound="back"><i data-lucide="sliders-horizontal"></i>返回战斗配置</button>
+        </div>
+      </section>
+
+      <section id="help-screen" class="screen-layer modal-layer" aria-hidden="true">
+        <div class="modal-panel help-panel">
+          <button id="help-close" class="modal-close icon-button" type="button" aria-label="关闭操作说明"><i data-lucide="x"></i></button>
+          <span class="eyebrow">PILOT MANUAL</span>
+          <h2>驾驶员手册</h2>
+          <div class="help-grid">
+            <div><h3>轻击 / J · 1</h3><p>快速攻击，伤害低、冷却短。脉冲拳套、离子刃与重锤拥有不同节奏和范围。</p></div>
+            <div><h3>重击 / K · 2</h3><p>高伤害攻击，前摇更长并消耗能量。武器不同，能量消耗与击退力也不同。</p></div>
+            <div><h3>防御 / L · 3</h3><p>按住持续防御，减免 75% 伤害，但会消耗能量；能量耗尽会被破防。</p></div>
+            <div><h3>闪避 / U · 4</h3><p>短距冲刺，前 0.23 秒无敌，消耗 25 点能量。无方向输入时向后撤离。</p></div>
+          </div>
+          <p class="help-tip">提示：防御会自动朝向对手；人机模式下 P2 由 AI 接管。能量会缓慢自动恢复。</p>
+          <p class="help-tip help-tip--touch">手机请横屏游玩：左侧摇杆移动，右侧「轻击 / 重击 / 防御 / 闪避」按钮释放技能。手机推荐使用人机模式。</p>
+        </div>
+      </section>
+
+      <section id="orientation-gate" class="orientation-gate" aria-hidden="true" hidden>
+        <div class="orientation-card">
+          <div class="orientation-device" aria-hidden="true"><span></span><i data-lucide="rotate-cw"></i></div>
+          <span class="eyebrow">LANDSCAPE MODE REQUIRED</span>
+          <h2>请将手机旋转至横屏</h2>
+          <p>横屏可获得更完整的战场视野与触控布局。</p>
+          <button id="rotate-phone-button" class="primary-button" type="button"><span>进入横屏模式</span><i data-lucide="rotate-cw"></i></button>
+          <small>若浏览器不支持自动旋转，请手动横向持握手机。</small>
+        </div>
+      </section>
+
+      <div id="fatal-error" class="fatal-error" hidden>
+        <h2>无法启动 3D 引擎</h2>
+        <p id="fatal-message">请使用支持 WebGL 2 的现代浏览器，并开启硬件加速。</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
