@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070d14" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="description" content="NEON COLOSSUS — 可自由配置的 3D 机甲对战游戏" />
-    <title>NEON COLOSSUS · 机甲竞技场</title>
+    <meta name="description" content="NEON COLOSSUS 是一款打开网页就能玩的 3D 机甲对战游戏，支持人机对战、本地双人、手机触控与 Blender 模型。" />
+    <title>【LifeHack 生活娱乐】NEON COLOSSUS：打开网页，驾驶 3D 机甲打一场</title>
   </head>
   <body>
     <div id="app">
@@ -42,7 +42,7 @@
             <div>
               <span class="pilot-label" id="p1-label">P1 / AZURE</span>
               <h2 id="p1-name">苍蓝先锋</h2>
-              <span class="fighter-loadout" id="p1-weapon">脉冲拳套</span>
+              <span class="fighter-loadout" id="p1-weapon">脉冲炮</span>
             </div>
             <span class="core-state" id="p1-state">CORE ONLINE</span>
           </div>
@@ -68,7 +68,7 @@
             <div>
               <span class="pilot-label" id="p2-label">AI / EMBER</span>
               <h2 id="p2-name">赤焰游侠</h2>
-              <span class="fighter-loadout" id="p2-weapon">脉冲拳套</span>
+              <span class="fighter-loadout" id="p2-weapon">脉冲炮</span>
             </div>
           </div>
           <div class="health-track"><div id="p2-health" class="health-fill"></div></div>
@@ -80,7 +80,7 @@
           <div class="round-pips" id="p2-wins" aria-label="玩家二胜场"></div>
         </section>
 
-        <div class="arena-tag" id="arena-tag"><span></span> SECTOR 07 · UFO 悬浮环 <span></span></div>
+        <div class="arena-tag" id="arena-tag"><span></span> SECTOR 07 · UFO 深空擂台 <span></span></div>
         <div id="announcement" class="announcement" aria-live="polite"></div>
         <div id="damage-flash" class="damage-flash" aria-hidden="true"></div>
 
@@ -177,7 +177,7 @@
                   <h2 id="showcase-name">苍蓝先锋</h2>
                   <p id="showcase-trait">均衡装甲</p>
                 </div>
-                <div class="showcase-weapon"><small>LOADOUT</small><span id="showcase-weapon">脉冲拳套</span></div>
+                <div class="showcase-weapon"><small>LOADOUT</small><span id="showcase-weapon">脉冲炮</span></div>
               </div>
               <div class="showcase-stats">
                 <div><span>装甲</span><div><i id="showcase-health-bar"></i></div><b id="showcase-health">100</b></div>
@@ -256,7 +256,7 @@
           <span class="eyebrow">PILOT MANUAL</span>
           <h2>驾驶员手册</h2>
           <div class="help-grid">
-            <div><h3>轻击 / J · 1</h3><p>快速攻击，伤害低、冷却短。脉冲拳套、离子刃与重锤拥有不同节奏和范围。</p></div>
+            <div><h3>轻击 / J · 1</h3><p>快速攻击，伤害低、冷却短。脉冲炮、光束刃与重锤拥有不同节奏和范围。</p></div>
             <div><h3>重击 / K · 2</h3><p>高伤害攻击，前摇更长并消耗能量。武器不同，能量消耗与击退力也不同。</p></div>
             <div><h3>防御 / L · 3</h3><p>按住持续防御，减免 75% 伤害，但会消耗能量；能量耗尽会被破防。</p></div>
             <div><h3>闪避 / U · 4</h3><p>短距冲刺，前 0.23 秒无敌，消耗 25 点能量。无方向输入时向后撤离。</p></div>

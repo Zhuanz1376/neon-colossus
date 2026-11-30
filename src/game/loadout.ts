@@ -102,7 +102,7 @@ export const CHARACTER_LIST: CharacterProfile[] = [
   },
   {
     id: 'bastion',
-    name: '堡垒重装',
+    name: '重装堡垒',
     callsign: 'BASTION',
     description: '重型装甲机体，速度较慢，但能承受更多伤害。',
     trait: '重装减伤',
@@ -119,8 +119,8 @@ export const CHARACTER_LIST: CharacterProfile[] = [
 export const WEAPON_LIST: WeaponProfile[] = [
   {
     id: 'pulse',
-    name: '脉冲拳套',
-    description: '标准拳套，伤害与速度均衡。',
+    name: '脉冲炮',
+    description: '标准脉冲炮，伤害与速度均衡。',
     style: 'pulse',
     color: 0x36e6ff,
     lightDamage: 9,
@@ -143,7 +143,7 @@ export const WEAPON_LIST: WeaponProfile[] = [
   },
   {
     id: 'blade',
-    name: '离子刃',
+    name: '光束刃',
     description: '高速斩击，范围更宽，冷却更短。',
     style: 'blade',
     color: 0xffd166,
@@ -167,7 +167,7 @@ export const WEAPON_LIST: WeaponProfile[] = [
   },
   {
     id: 'hammer',
-    name: '震荡重锤',
+    name: '重锤',
     description: '重型打击，伤害高、前摇长、击退强。',
     style: 'hammer',
     color: 0xff6b35,
@@ -208,7 +208,7 @@ export const AI_DIFFICULTY_LIST: AiDifficultyProfile[] = [
   },
   {
     id: 'veteran',
-    name: '精英',
+    name: '老兵',
     callsign: 'VETERAN',
     description: '会抓攻击前摇，兼顾进攻、防御与走位。',
     reactionDelay: 0.12,
@@ -239,7 +239,7 @@ export const AI_DIFFICULTY_LIST: AiDifficultyProfile[] = [
 export const SCENE_LIST: SceneProfile[] = [
   {
     id: 'ufo',
-    name: 'UFO 悬浮环',
+    name: 'UFO 深空擂台',
     sector: 'SECTOR 07',
     description: '经典深空悬浮擂台，视野开阔。',
     background: 0x050a11,
@@ -254,7 +254,7 @@ export const SCENE_LIST: SceneProfile[] = [
   },
   {
     id: 'reactor',
-    name: '赤核反应堆',
+    name: '反应堆设施',
     sector: 'SECTOR 12',
     description: '熔岩能量核心上的工业决战平台。',
     background: 0x120807,
@@ -269,7 +269,7 @@ export const SCENE_LIST: SceneProfile[] = [
   },
   {
     id: 'glacier',
-    name: '极地冰环',
+    name: '冰川基地',
     sector: 'SECTOR 03',
     description: '冰晶环绕的寒冷实验场，地面反光更强。',
     background: 0x061018,

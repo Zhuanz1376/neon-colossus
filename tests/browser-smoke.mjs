@@ -71,11 +71,11 @@ try {
   await page.locator('[data-player-tab="1"]').click();
   await page.locator('[data-player="1"][data-character="bastion"]').click();
   await page.locator('[data-scene="glacier"]').click();
-  await page.waitForFunction(() => document.querySelector('#p1-weapon')?.textContent === '离子刃');
-  await page.waitForFunction(() => document.querySelector('#p2-name')?.textContent === '堡垒重装');
-  await page.waitForFunction(() => document.querySelector('#arena-tag')?.textContent?.includes('极地冰环'));
+  await page.waitForFunction(() => document.querySelector('#p1-weapon')?.textContent === '光束刃');
+  await page.waitForFunction(() => document.querySelector('#p2-name')?.textContent === '重装堡垒');
+  await page.waitForFunction(() => document.querySelector('#arena-tag')?.textContent?.includes('冰川基地'));
   assert.equal(await page.locator('#p2-label').textContent(), 'P2 / BASTION');
-  assert.match(await page.locator('#arena-tag').textContent(), /极地冰环/);
+  assert.match(await page.locator('#arena-tag').textContent(), /冰川基地/);
   assert.equal(await page.locator('#p2-control-keys').isVisible(), true);
 
   await page.getByRole('button', { name: '启动双人对战' }).click();
@@ -140,7 +140,7 @@ try {
   assert.equal(await page.locator('[data-difficulty="ace"]').getAttribute('aria-pressed'), 'true');
   await page.locator('[data-scene="reactor"]').click();
   await page.waitForFunction(() => document.querySelector('#p2-label')?.textContent === 'AI / BASTION');
-  await page.waitForFunction(() => document.querySelector('#arena-tag')?.textContent?.includes('赤核反应堆'));
+  await page.waitForFunction(() => document.querySelector('#arena-tag')?.textContent?.includes('反应堆设施'));
   assert.equal(await page.locator('#p2-control-hint').isVisible(), true);
   await page.getByRole('button', { name: '启动人机对战' }).click();
   await page.waitForFunction(() => document.querySelector('#announcement')?.textContent === 'FIGHT', null, { timeout: 120000 });
